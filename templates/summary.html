@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<h1>Complaint Summary</h1>
+<div class="grid">
+<div class="stat"><b>{{ total }}</b><span>Total</span></div>
+<div class="stat"><b>{{ by_status['Pending'] }}</b><span>Pending</span></div>
+<div class="stat"><b>{{ by_status['In Progress'] }}</b><span>In Progress</span></div>
+<div class="stat"><b>{{ by_status['Resolved'] }}</b><span>Resolved ({{ rate }}%)</span></div>
+</div><br>
+<div class="card"><h3>By category</h3>
+{% for r in by_cat %}<p>{{ r.name }}: {{ r.n }}
+<div class="bar"><i style="width:{{ (100*r.n/total) if total else 0 }}%"></i></div></p>{% endfor %}</div>
+<div class="card"><h3>By priority</h3>
+<table>{% for k,v in by_pri.items() %}<tr><td class="{{ k }}">{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</table>
+<a class="btn" href="{{ url_for('summary_csv') }}">Download CSV</a></div>{% endblock %}

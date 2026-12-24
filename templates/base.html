@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{% block title %}Campus Complaints{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<nav>
+  <span class="brand">Campus Complaint System</span>
+  {% if session.user_id %}
+    {% if session.role == 'admin' %}
+      <a href="{{ url_for('admin_dashboard') }}">Complaints</a>
+      <a href="{{ url_for('summary') }}">Summary</a>
+    {% else %}
+      <a href="{{ url_for('my_complaints') }}">My Complaints</a>
+      <a href="{{ url_for('new_complaint') }}">New Complaint</a>
+    {% endif %}
+    <span class="who">{{ session.name }} ({{ session.role }})</span>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  {% endif %}
+</nav>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block body %}{% endblock %}
+</main></body></html>

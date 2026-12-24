@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<h1>Complaint #{{ c.id }}: {{ c.title }}</h1>
+<div class="card">
+<p><b>Student:</b> {{ c.student }} &nbsp; <b>Category:</b> {{ c.category }} &nbsp; <b>Location:</b> {{ c.location }}</p>
+<p><b>Priority:</b> <span class="{{ c.priority }}">{{ c.priority }}</span> &nbsp;
+<b>Status:</b> <span class="badge {{ c.status|replace(" ","") }}">{{ c.status }}</span></p>
+<p>{{ c.description }}</p></div>
+{% if session.role == 'admin' %}
+<div class="card"><h3>Update status</h3>
+<form method="post" action="{{ url_for('update_status', cid=c.id) }}">
+<label>New status</label><select name="status">{% for s in statuses %}
+<option {% if s==c.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<label>Remark</label><input name="remark" placeholder="Optional note for the student">
+<button>Update</button></form></div>
+{% endif %}
+<div class="card"><h3>Status history</h3><div class="timeline">
+{% for h in history %}<div class="t"><b>{{ h.new_status }}</b>
+{% if h.old_status %}<small>(from {{ h.old_status }})</small>{% endif %}<br>
+{{ h.remark or '' }}<br><small>{{ h.who }} on {{ h.changed_at }}</small></div>{% endfor %}
+</div></div>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h1>My Complaints</h1>
+<div class="card">
+{% if complaints %}
+<table><tr><th>#</th><th>Title</th><th>Category</th><th>Location</th><th>Priority</th><th>Status</th><th>Date</th></tr>
+{% for c in complaints %}<tr>
+<td>{{ c.id }}</td><td><a href="{{ url_for('complaint_detail', cid=c.id) }}">{{ c.title }}</a></td>
+<td>{{ c.category }}</td><td>{{ c.location }}</td><td class="{{ c.priority }}">{{ c.priority }}</td>
+<td><span class="badge {{ c.status|replace(" ","") }}">{{ c.status }}</span></td><td>{{ c.created_at[:10] }}</td></tr>{% endfor %}
+</table>
+{% else %}<p>No complaints yet. <a href="{{ url_for('new_complaint') }}">Submit one.</a></p>{% endif %}
+</div>{% endblock %}

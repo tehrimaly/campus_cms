@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Submit a Complaint</h1>
+<form method="post">
+<label>Category</label>
+<select name="category_id">{% for c in cats %}
+<option value="{{ c.id }}" {% if form.get('category_id')|string == c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+<label>Title</label><input name="title" value="{{ form.get('title','') }}">
+<label>Location (room or building)</label><input name="location" value="{{ form.get('location','') }}">
+<label>Priority</label>
+<select name="priority">{% for p in priorities %}
+<option {% if form.get('priority','Medium')==p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select>
+<label>Description</label><textarea name="description">{{ form.get('description','') }}</textarea>
+<button>Submit complaint</button>
+</form></div>{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h1>All Complaints</h1>
+<div class="card"><form method="get" class="filters">
+<div><label>Status</label><select name="status"><option value="">All</option>
+{% for s in statuses %}<option {% if s==sel_status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+<div><label>Category</label><select name="category"><option value="">All</option>
+{% for c in cats %}<option value="{{ c.id }}" {% if sel_cat==c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+<button>Filter</button></form></div>
+<div class="card">
+{% if complaints %}
+<table><tr><th>#</th><th>Title</th><th>Student</th><th>Category</th><th>Location</th><th>Priority</th><th>Status</th></tr>
+{% for c in complaints %}<tr>
+<td>{{ c.id }}</td><td><a href="{{ url_for('complaint_detail', cid=c.id) }}">{{ c.title }}</a></td>
+<td>{{ c.student }}</td><td>{{ c.category }}</td><td>{{ c.location }}</td>
+<td class="{{ c.priority }}">{{ c.priority }}</td>
+<td><span class="badge {{ c.status|replace(" ","") }}">{{ c.status }}</span></td></tr>{% endfor %}
+</table>{% else %}<p>No complaints match.</p>{% endif %}
+</div>{% endblock %}
